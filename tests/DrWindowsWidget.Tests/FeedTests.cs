@@ -54,6 +54,17 @@ public class FeedTests
     }
 
     [Fact]
+    public void Footer_tells_when_the_last_refresh_failed()
+    {
+        var now = DateTimeOffset.Now;
+        var feed = new FeedSnapshot(FeedParser.Parse(Xml), now);
+        string Updated(FeedSnapshot f) => (string)JsonNode.Parse(Card.BuildData(f, CardLayout.Medium, now))!["updated"]!;
+
+        Assert.StartsWith("Stand: ", Updated(feed));
+        Assert.StartsWith("⚠ Offline · Stand: ", Updated(feed with { IsOffline = true }));
+    }
+
+    [Fact]
     public void Dates_are_relative_to_the_local_day()
     {
         var now = new DateTimeOffset(new DateTime(2026, 12, 26, 9, 0, 0, DateTimeKind.Local));
@@ -76,11 +87,21 @@ public class FeedTests
 
             handler.Body = Xml;
             var client = new FeedClient(http, cache);
-            Assert.Equal(3, (await client.GetAsync(TimeSpan.Zero))!.Articles.Count);
+            var online = (await client.GetAsync(TimeSpan.Zero))!;
+            Assert.Equal(3, online.Articles.Count);
+            Assert.False(online.IsOffline);
 
             handler.Body = null;
-            Assert.Equal(3, (await client.GetAsync(TimeSpan.Zero))!.Articles.Count);
-            Assert.Equal(3, (await new FeedClient(http, cache).GetAsync(TimeSpan.Zero))!.Articles.Count);
+            foreach (var offlineClient in new[] { client, new FeedClient(http, cache) })
+            {
+                var offline = (await offlineClient.GetAsync(TimeSpan.Zero))!;
+                Assert.Equal(3, offline.Articles.Count);
+                Assert.True(offline.IsOffline);
+            }
+
+            // Nach einem Fehlschlag wird sofort wieder geladen, auch wenn der letzte Stand noch jung ist.
+            handler.Body = Xml;
+            Assert.False((await client.GetAsync(TimeSpan.FromHours(1)))!.IsOffline);
         }
         finally
         {

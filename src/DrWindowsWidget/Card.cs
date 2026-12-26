@@ -34,7 +34,7 @@ public static class Card
             ["hero"] = new JsonArray([.. hero.Select(a => ToJson(a, a.ImageUrl, now))]),
             ["articles"] = new JsonArray([.. list.Select(a => ToJson(a, a.ThumbnailUrl, now))]),
             ["showFooter"] = layout.Footer && feed is not null,
-            ["updated"] = feed is null ? "" : $"Stand: {FormatDate(feed.FetchedAt, now)}",
+            ["updated"] = feed is null ? "" : $"{(feed.IsOffline ? "⚠ Offline · " : "")}Stand: {FormatDate(feed.FetchedAt, now)}",
         }.ToJsonString();
     }
 

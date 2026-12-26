@@ -7,7 +7,8 @@ namespace DrWindowsWidget;
 
 public sealed record Article(string Title, string Link, DateTimeOffset Published, string? Category, string? ImageUrl, string? ThumbnailUrl);
 
-public sealed record FeedSnapshot(IReadOnlyList<Article> Articles, DateTimeOffset FetchedAt);
+/// <param name="IsOffline">Der letzte Abruf ist fehlgeschlagen, die Artikel stammen von einem früheren.</param>
+public sealed record FeedSnapshot(IReadOnlyList<Article> Articles, DateTimeOffset FetchedAt, bool IsOffline = false);
 
 public static partial class FeedParser
 {
@@ -89,7 +90,7 @@ public sealed class FeedClient(HttpClient http, string cacheFile)
         try
         {
             _current ??= ReadCache();
-            if (_current is not null && DateTimeOffset.Now - _current.FetchedAt < maxAge)
+            if (_current is { IsOffline: false } && DateTimeOffset.Now - _current.FetchedAt < maxAge)
             {
                 return _current;
             }
@@ -102,6 +103,7 @@ public sealed class FeedClient(HttpClient http, string cacheFile)
                 {
                     _current = new FeedSnapshot(articles, DateTimeOffset.Now);
                     WriteCache(xml);
+                    return _current;
                 }
             }
             catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Xml.XmlException)
@@ -109,7 +111,7 @@ public sealed class FeedClient(HttpClient http, string cacheFile)
                 // Offline oder defekte Antwort: der letzte Stand bleibt stehen.
             }
 
-            return _current;
+            return _current = _current is null ? null : _current with { IsOffline = true };
         }
         finally
         {
