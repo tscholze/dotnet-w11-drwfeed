@@ -73,7 +73,7 @@ Texts, images and instructions for the Microsoft Store are in [store](store/READ
 
 ## Privacy
 
-The widget does not collect any personal data. See the [privacy policy](PRIVACY.md) (in German) for details.
+The widget does not collect any personal data. See the [privacy policy](PRIVACY.md) for details.
 
 ## License
 

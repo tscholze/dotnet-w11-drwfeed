@@ -73,7 +73,7 @@ Texte, Bilder und Anleitung für den Microsoft Store liegen unter [store](store/
 
 ## Datenschutz
 
-Das Widget erhebt keine personenbezogenen Daten. Details stehen in der [Datenschutzerklärung](PRIVACY.md).
+Das Widget erhebt keine personenbezogenen Daten. Details stehen in der [Datenschutzerklärung](PRIVACY.de.md).
 
 ## Lizenz
 

@@ -1,25 +1,27 @@
-# Datenschutzerklärung für das Dr. Windows Widget
+# Privacy policy for the Dr. Windows Widget
 
-Stand: 26. Dezember 2026
+**English** | [Deutsch](PRIVACY.de.md)
 
-Das Widget erhebt, speichert und übermittelt keine personenbezogenen Daten an den Entwickler. Es gibt kein
-Benutzerkonto, keine Werbung und keine Nutzungsstatistik.
+Last updated: December 26, 2026
 
-## Verbindungen ins Internet
+The widget does not collect or store any personal data, and it does not transmit any to the developer. There is
+no user account, no advertising and no usage analytics.
 
-Um die neuesten Artikel anzuzeigen, ruft das Widget den Feed unter `https://www.drwindows.de/news/feed` ab.
-Die Vorschaubilder lädt das Windows-Widgetboard von den Adressen, die im Feed stehen. Dabei wird wie bei jedem
-Aufruf einer Website deine IP-Adresse an den jeweiligen Server übertragen. Der Feed-Abruf enthält zusätzlich
-die Kennung `DrWindowsWidget/1.0`.
+## Internet connections
 
-Wenn du einen Artikel anklickst, öffnet er sich in deinem Browser. Für die Website gilt die
-Datenschutzerklärung von Dr. Windows, für das Widgetboard die von Microsoft.
+To show the latest articles, the widget loads the feed at `https://www.drwindows.de/news/feed`. The Windows
+Widgets Board loads the preview images from the addresses listed in the feed. As with any visit to a website,
+your IP address is transmitted to the respective server. The feed request also contains the identifier
+`DrWindowsWidget/1.0`.
 
-## Daten auf deinem Gerät
+When you select an article, it opens in your browser. The website is covered by the privacy policy of
+Dr. Windows, and the Widgets Board by the privacy policy of Microsoft.
 
-Der zuletzt geladene Feed wird auf deinem Gerät gespeichert, damit die Artikel auch ohne Verbindung sichtbar
-bleiben. Er enthält nur öffentliche Artikel und wird beim Deinstallieren des Widgets gelöscht.
+## Data on your device
 
-## Kontakt
+The most recently loaded feed is stored on your device so that the articles stay visible without a connection.
+It contains only public articles and is deleted when you uninstall the widget.
 
-Fragen kannst du über die [Issues auf GitHub](https://github.com/tscholze/dotnet-w11-drwfeed/issues) stellen.
+## Contact
+
+If you have any questions, please open an [issue on GitHub](https://github.com/tscholze/dotnet-w11-drwfeed/issues).

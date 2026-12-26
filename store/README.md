@@ -81,7 +81,7 @@ Windows, Nachrichten, News, Widget, RSS, Microsoft, Technik
 | Preis | Kostenlos |
 | Website | https://github.com/tscholze/dotnet-w11-drwfeed |
 | Support | https://github.com/tscholze/dotnet-w11-drwfeed/issues |
-| Datenschutzerklärung | https://github.com/tscholze/dotnet-w11-drwfeed/blob/main/PRIVACY.md |
+| Datenschutzerklärung | https://github.com/tscholze/dotnet-w11-drwfeed/blob/main/PRIVACY.de.md (Englisch: https://github.com/tscholze/dotnet-w11-drwfeed/blob/main/PRIVACY.md) |
 
 ### Begründung für `runFullTrust`
 
