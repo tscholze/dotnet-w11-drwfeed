@@ -1,79 +1,81 @@
 # Dr. Windows Widget
 
-[![Build und Tests](https://github.com/tscholze/dotnet-w11-drwfeed/actions/workflows/ci.yml/badge.svg)](https://github.com/tscholze/dotnet-w11-drwfeed/actions/workflows/ci.yml)
+**English** | [Deutsch](README.de.md)
 
-*Von Fans für Fans*
+[![Build and tests](https://github.com/tscholze/dotnet-w11-drwfeed/actions/workflows/ci.yml/badge.svg)](https://github.com/tscholze/dotnet-w11-drwfeed/actions/workflows/ci.yml)
 
-Ein Widget für das Windows-11-Widgetboard, das die neuesten Artikel aus dem
-[RSS-Feed von Dr. Windows](https://www.drwindows.de/news/feed) anzeigt. Geschrieben in C# mit .NET 10
-und dem Windows App SDK.
+*By fans, for fans*
 
-| Hell | Dunkel |
+A widget for the Windows 11 Widgets Board that shows the latest articles from the
+[RSS feed of Dr. Windows](https://www.drwindows.de/news/feed), a German news site about Windows and Microsoft.
+Written in C# with .NET 10 and the Windows App SDK. The widget and the articles are in German.
+
+| Three sizes | Light and dark |
 |---|---|
-| ![Widget im Hellmodus](src/DrWindowsWidget/Assets/WidgetScreenshot.png) | ![Widget im Dunkelmodus](src/DrWindowsWidget/Assets/WidgetScreenshotDark.png) |
+| ![Widget in the small, medium and large sizes](docs/images/sizes.png) | ![Widget in the light and dark themes](docs/images/themes.png) |
 
-*Vorschau mit Beispielartikeln*
+*Rendered preview with sample articles*
 
-## Funktionen
+## Features
 
-- **Drei Größen:** Klein zeigt einen Artikel, Mittel drei, Groß einen Aufmacher mit großem Bild und zwei weitere.
-- **Hell und Dunkel:** Der Hintergrund in Dr.-Windows-Blau passt sich dem Windows-Design an.
-- **Direkt zum Artikel:** Ein Klick öffnet den Beitrag im Browser.
-- **Aktuell:** Der Feed wird alle 30 Minuten geladen, außerdem über „Aktualisieren“ und beim Öffnen des
-  Widgetboards, wenn der Stand älter als 5 Minuten ist.
-- **Offline:** Ohne Verbindung bleiben die zuletzt geladenen Artikel stehen, und die Fußzeile zeigt „Offline“.
+- **Three sizes:** Small shows one article, medium shows three, and large shows a lead story with a big image plus two more.
+- **Light and dark:** The Dr. Windows blue background follows your Windows theme.
+- **Straight to the article:** One click opens the article in your browser.
+- **Up to date:** The feed is loaded every 30 minutes, when you select "Aktualisieren" (refresh), and when you open
+  the Widgets Board and the articles are more than 5 minutes old.
+- **Offline:** Without a connection, the last loaded articles stay visible and the footer of the medium and large
+  sizes shows "Offline".
 
-## Voraussetzungen
+## Requirements
 
-- Windows 11 ab Version 22H2
+- Windows 11, version 22H2 or later
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- [Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads) ab Version 2.7.2
-- Eingeschalteter Entwicklermodus, weil das Paket nicht signiert ist
+- [Windows App Runtime](https://learn.microsoft.com/windows/apps/windows-app-sdk/downloads) 2.7.2 or later
+- Developer Mode turned on, because the package is not signed
 
-## Installieren
+## Install
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Danach das Widgetboard mit Win+W öffnen, auf „+“ klicken und „Dr. Windows News“ anheften. Fehlt es in der
-Liste, hilft es, sich bei Windows ab- und wieder anzumelden.
+Then open the Widgets Board with Win+W, select "+" and pin "Dr. Windows News". If it is missing from the list,
+sign out of Windows and sign in again.
 
-Das Widget läuft direkt aus dem Ordner `deploy`, der deshalb erhalten bleiben muss. Zum Aktualisieren
-`install.ps1` erneut ausführen.
+The widget runs directly from the `deploy` folder, so keep that folder. To update, run `install.ps1` again.
 
-## Entfernen
+## Uninstall
 
 ```powershell
 Get-AppxPackage DrWindowsWidget | Remove-AppxPackage
 ```
 
-## Entwickeln
+## Development
 
-| Datei | Aufgabe |
+| File | Purpose |
 |---|---|
-| `src/DrWindowsWidget/WidgetProvider.cs` | Schnittstelle zum Widgetboard |
-| `src/DrWindowsWidget/Feed.cs` | Feed laden, auswerten und zwischenspeichern |
-| `src/DrWindowsWidget/Card.cs` | Daten für die Karte |
-| `src/DrWindowsWidget/Templates/news.json` | Layout als Adaptive Card |
-| `src/DrWindowsWidget/WelcomeDialog.cs` | Anleitung beim Start aus dem Startmenü |
-| `src/DrWindowsWidget/Package.appxmanifest` | Paket- und Widget-Registrierung |
+| `src/DrWindowsWidget/WidgetProvider.cs` | Interface to the Widgets Board |
+| `src/DrWindowsWidget/Feed.cs` | Loads, parses and caches the feed |
+| `src/DrWindowsWidget/Card.cs` | Data for the card |
+| `src/DrWindowsWidget/Templates/news.json` | Layout as an Adaptive Card |
+| `src/DrWindowsWidget/WelcomeDialog.cs` | Instructions shown when started from the Start menu |
+| `src/DrWindowsWidget/Package.appxmanifest` | Package and widget registration |
 
-Tests ausführen:
+Run the tests:
 
 ```powershell
 dotnet test tests\DrWindowsWidget.Tests
 ```
 
-Bei jedem Push auf `main` und in jedem Pull Request laufen die Tests, und die Pakete für x64 und ARM64 werden gebaut.
+Every push to `main` and every pull request runs the tests and builds the packages for x64 and ARM64.
 
-Texte, Bilder und Anleitung für den Microsoft Store liegen unter [store](store/README.md).
+Texts, images and instructions for the Microsoft Store are in [store](store/README.md) (in German).
 
-## Datenschutz
+## Privacy
 
-Das Widget erhebt keine personenbezogenen Daten. Details stehen in der [Datenschutzerklärung](PRIVACY.md).
+The widget does not collect any personal data. See the [privacy policy](PRIVACY.md) (in German) for details.
 
-## Lizenz
+## License
 
-Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Artikel, Bilder und der Name Dr. Windows gehören ihren
-jeweiligen Rechteinhabern.
+The source code is available under the [MIT License](LICENSE). The articles, the images and the name Dr. Windows
+belong to their respective owners.
