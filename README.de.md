@@ -69,7 +69,7 @@ dotnet test tests\DrWindowsWidget.Tests
 
 Bei jedem Push auf `main` und in jedem Pull Request laufen die Tests, und die Pakete für x64 und ARM64 werden gebaut.
 
-Texte, Bilder und Anleitung für den Microsoft Store liegen unter [store](store/README.md).
+Texte, Bilder und Anleitung für den Microsoft Store liegen unter [store](store/README.de.md).
 
 ## Datenschutz
 

@@ -69,7 +69,7 @@ dotnet test tests\DrWindowsWidget.Tests
 
 Every push to `main` and every pull request runs the tests and builds the packages for x64 and ARM64.
 
-Texts, images and instructions for the Microsoft Store are in [store](store/README.md) (in German).
+Texts, images and instructions for the Microsoft Store are in [store](store/README.md).
 
 ## Privacy
 
