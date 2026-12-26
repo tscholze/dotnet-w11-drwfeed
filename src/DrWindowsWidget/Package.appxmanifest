@@ -8,7 +8,7 @@
   IgnorableNamespaces="uap uap3 com rescap">
 
   <!-- Für den Store: Name, Publisher und PublisherDisplayName aus dem Partner Center eintragen (siehe store/README.md). -->
-  <Identity Name="DrWindowsWidget" Publisher="CN=DrWindowsWidget" Version="1.1.0.0" />
+  <Identity Name="DrWindowsWidget" Publisher="CN=DrWindowsWidget" Version="1.2.0.0" />
 
   <Properties>
     <DisplayName>Dr. Windows Widget</DisplayName>
