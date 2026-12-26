@@ -1,0 +1,120 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "backgroundImage": {
+    "url": "${if($host.hostTheme == 'dark', $root.backgroundDark, $root.backgroundLight)}",
+    "fillMode": "Cover",
+    "verticalAlignment": "Top"
+  },
+  "body": [
+    {
+      "type": "Container",
+      "$when": "${isEmpty}",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Der Feed von Dr. Windows ist gerade nicht erreichbar.",
+          "wrap": true
+        },
+        {
+          "type": "ActionSet",
+          "actions": [
+            { "type": "Action.Execute", "title": "Erneut versuchen", "verb": "refresh" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "$data": "${hero}",
+      "selectAction": { "type": "Action.OpenUrl", "title": "${title}", "url": "${link}" },
+      "items": [
+        {
+          "type": "Image",
+          "$when": "${hasImage}",
+          "url": "${image}",
+          "altText": "",
+          "size": "Stretch",
+          "style": "RoundedCorners"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${title}",
+          "size": "Medium",
+          "weight": "Bolder",
+          "wrap": true,
+          "maxLines": 2,
+          "spacing": "Small"
+        },
+        {
+          "type": "TextBlock",
+          "text": "${meta}",
+          "size": "Small",
+          "isSubtle": true,
+          "spacing": "None"
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "$data": "${articles}",
+      "spacing": "Medium",
+      "selectAction": { "type": "Action.OpenUrl", "title": "${title}", "url": "${link}" },
+      "columns": [
+        {
+          "type": "Column",
+          "$when": "${hasImage}",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            { "type": "Image", "url": "${image}", "altText": "", "width": "80px", "style": "RoundedCorners" }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${title}",
+              "weight": "Bolder",
+              "wrap": true,
+              "maxLines": 2
+            },
+            {
+              "type": "TextBlock",
+              "text": "${meta}",
+              "size": "Small",
+              "isSubtle": true,
+              "spacing": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "$when": "${showFooter}",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            { "type": "TextBlock", "text": "${updated}", "size": "Small", "isSubtle": true }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "selectAction": { "type": "Action.Execute", "title": "Aktualisieren", "verb": "refresh" },
+          "items": [
+            { "type": "TextBlock", "text": "↻ Aktualisieren", "size": "Small", "weight": "Bolder", "color": "Accent" }
+          ]
+        }
+      ]
+    }
+  ]
+}

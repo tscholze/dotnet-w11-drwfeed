@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "DrWindowsWidget (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    }
+  }
+}

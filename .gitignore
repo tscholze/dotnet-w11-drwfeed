@@ -1,0 +1,41 @@
+# Build-Ausgaben
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+*.binlog
+
+# Lokale Installation (install.ps1)
+deploy/
+
+# MSIX-Pakete und Zertifikate
+AppPackages/
+BundleArtifacts/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.msixupload
+*.appxupload
+*.pfx
+*.cer
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Lokale Einstellungen von Claude Code
+.claude/settings.local.json
+
+# Betriebssystem
+Thumbs.db
+Desktop.ini
+.DS_Store

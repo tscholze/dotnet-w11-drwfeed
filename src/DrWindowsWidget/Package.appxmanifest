@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 com rescap">
+
+  <Identity Name="DrWindowsWidget" Publisher="CN=DrWindowsWidget" Version="0.1.0.0" />
+
+  <Properties>
+    <DisplayName>Dr. Windows Widget</DisplayName>
+    <PublisherDisplayName>Dr. Windows Widget</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22621.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="de-DE" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="DrWindowsWidget.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Dr. Windows Widget"
+        Description="Aktuelle Artikel von Dr. Windows im Widgetboard"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        AppListEntry="none" />
+      <Extensions>
+        <!-- Die CLSID muss mit WidgetProvider.ClassId übereinstimmen. -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="DrWindowsWidget.exe" Arguments="-RegisterProcessAsComServer" DisplayName="Dr. Windows Widget">
+              <com:Class Id="7B0F4C52-6E0B-4C1C-9D5E-2A8D3F1E94B7" DisplayName="Dr. Windows Widget" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.widgets" DisplayName="Dr. Windows" Id="DrWindowsWidget" PublicFolder="Public">
+            <uap3:Properties>
+              <WidgetProvider>
+                <ProviderIcons>
+                  <Icon Path="Assets\WidgetIcon.png" />
+                </ProviderIcons>
+                <Activation>
+                  <CreateInstance ClassId="7B0F4C52-6E0B-4C1C-9D5E-2A8D3F1E94B7" />
+                </Activation>
+                <Definitions>
+                  <Definition Id="DrWindows_News"
+                              DisplayName="Dr. Windows News"
+                              Description="Die neuesten Artikel von drwindows.de"
+                              AllowMultiple="true">
+                    <Capabilities>
+                      <Capability><Size Name="small" /></Capability>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons>
+                        <Icon Path="Assets\WidgetIcon.png" />
+                      </Icons>
+                      <Screenshots>
+                        <Screenshot Path="Assets\WidgetScreenshot.png" DisplayAltText="Widget mit den neuesten Artikeln von Dr. Windows" />
+                      </Screenshots>
+                      <!-- DarkMode und LightMode nicht leer lassen: leere Elemente kann das Widgetboard verwerfen. -->
+                      <DarkMode>
+                        <Icons>
+                          <Icon Path="Assets\WidgetIcon.png" />
+                        </Icons>
+                        <Screenshots>
+                          <Screenshot Path="Assets\WidgetScreenshotDark.png" DisplayAltText="Widget mit den neuesten Artikeln von Dr. Windows" />
+                        </Screenshots>
+                      </DarkMode>
+                      <LightMode>
+                        <Icons>
+                          <Icon Path="Assets\WidgetIcon.png" />
+                        </Icons>
+                        <Screenshots>
+                          <Screenshot Path="Assets\WidgetScreenshot.png" DisplayAltText="Widget mit den neuesten Artikeln von Dr. Windows" />
+                        </Screenshots>
+                      </LightMode>
+                    </ThemeResources>
+                  </Definition>
+                </Definitions>
+              </WidgetProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

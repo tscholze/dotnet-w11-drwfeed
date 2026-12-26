@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DrWindowsWidget/DrWindowsWidget.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DrWindowsWidget.Tests/DrWindowsWidget.Tests.csproj" />
+  </Folder>
+</Solution>
