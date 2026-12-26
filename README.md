@@ -1,5 +1,7 @@
 # Dr. Windows Widget
 
+*Von Fans für Fans*
+
 Ein Widget für das Windows-11-Widgetboard, das die neuesten Artikel aus dem
 [RSS-Feed von Dr. Windows](https://www.drwindows.de/news/feed) anzeigt. Geschrieben in C# mit .NET 10
 und dem Windows App SDK.
@@ -52,6 +54,7 @@ Get-AppxPackage DrWindowsWidget | Remove-AppxPackage
 | `src/DrWindowsWidget/Feed.cs` | Feed laden, auswerten und zwischenspeichern |
 | `src/DrWindowsWidget/Card.cs` | Daten für die Karte |
 | `src/DrWindowsWidget/Templates/news.json` | Layout als Adaptive Card |
+| `src/DrWindowsWidget/WelcomeDialog.cs` | Anleitung beim Start aus dem Startmenü |
 | `src/DrWindowsWidget/Package.appxmanifest` | Paket- und Widget-Registrierung |
 
 Tests ausführen:
@@ -59,6 +62,12 @@ Tests ausführen:
 ```powershell
 dotnet test tests\DrWindowsWidget.Tests
 ```
+
+Texte, Bilder und Anleitung für den Microsoft Store liegen unter [store](store/README.md).
+
+## Datenschutz
+
+Das Widget erhebt keine personenbezogenen Daten. Details stehen in der [Datenschutzerklärung](PRIVACY.md).
 
 ## Lizenz
 

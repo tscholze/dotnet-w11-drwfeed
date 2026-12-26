@@ -1,11 +1,10 @@
-using System.Diagnostics;
 using DrWindowsWidget;
 using Windows.Storage;
 
 // Das Widgetboard startet die Exe mit diesem Argument (siehe Package.appxmanifest).
 if (!args.Contains("-RegisterProcessAsComServer"))
 {
-    Process.Start(new ProcessStartInfo("https://www.drwindows.de/news") { UseShellExecute = true });
+    WelcomeDialog.Show();
     return;
 }
 

@@ -7,7 +7,8 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap uap3 com rescap">
 
-  <Identity Name="DrWindowsWidget" Publisher="CN=DrWindowsWidget" Version="0.1.0.0" />
+  <!-- Für den Store: Name, Publisher und PublisherDisplayName aus dem Partner Center eintragen (siehe store/README.md). -->
+  <Identity Name="DrWindowsWidget" Publisher="CN=DrWindowsWidget" Version="1.0.0.0" />
 
   <Properties>
     <DisplayName>Dr. Windows Widget</DisplayName>
@@ -30,8 +31,7 @@
         Description="Aktuelle Artikel von Dr. Windows im Widgetboard"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
-        Square44x44Logo="Assets\Square44x44Logo.png"
-        AppListEntry="none" />
+        Square44x44Logo="Assets\Square44x44Logo.png" />
       <Extensions>
         <!-- Die CLSID muss mit WidgetProvider.ClassId übereinstimmen. -->
         <com:Extension Category="windows.comServer">
